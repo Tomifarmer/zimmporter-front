@@ -150,6 +150,10 @@
   background-image: url("/christmas-result-star.svg");
 }
 
+.christmas-theme [data-christmas-decoration="6"] .result-card::before {
+  background-image: url("/christmas-result-lights.svg");
+}
+
 .christmas-theme .result-card:hover {
   border-color: rgba(251, 191, 36, 0.55);
   box-shadow:

@@ -26,7 +26,7 @@ const SEARCH_TYPE_BADGES: Record<SearchType, { value: string; title: string }> =
 
 const LIMIT_DEFAULT = 10;
 const LIMIT_MAX = 50;
-const CHRISTMAS_DECORATION_COUNT = 6;
+const CHRISTMAS_DECORATION_COUNT = 7;
 const CHRISTMAS_PLACEMENT_COUNT = 4;
 
 const ALBUM_ID_PATTERN = /^MPREb_[A-Za-z0-9_-]+$/;
