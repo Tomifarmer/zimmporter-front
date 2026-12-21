@@ -8,6 +8,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tansta
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "@/lib/api";
+import { seededShuffle } from "@/lib/christmas";
 import type { SearchResponse, SearchResult } from "@/types/api";
 
 const Dropdown = dynamic(
@@ -79,6 +80,23 @@ export default function SearchPage() {
   });
 
   const { results } = searchResult.data || { results: [] };
+
+  const decorationOrder = useMemo(
+    () =>
+      seededShuffle(
+        Array.from({ length: CHRISTMAS_DECORATION_COUNT }, (_, index) => index),
+        `${submittedQuery}|${searchType}`,
+      ),
+    [submittedQuery, searchType],
+  );
+  const placementOrder = useMemo(
+    () =>
+      seededShuffle(
+        Array.from({ length: CHRISTMAS_PLACEMENT_COUNT }, (_, index) => index),
+        `${submittedQuery}|${searchType}|placement`,
+      ),
+    [submittedQuery, searchType],
+  );
 
   const downloadMutation = useMutation({
     mutationFn: async () => {
@@ -222,8 +240,8 @@ export default function SearchPage() {
                   const id = result.browseId || result.videoId;
                   if (id) toggleSelect(id);
                 }}
-                decoration={i % CHRISTMAS_DECORATION_COUNT}
-                placement={i % CHRISTMAS_PLACEMENT_COUNT}
+                decoration={decorationOrder[i % decorationOrder.length]}
+                placement={placementOrder[i % placementOrder.length]}
               />
             </div>
           ))}
