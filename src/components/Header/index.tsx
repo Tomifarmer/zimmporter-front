@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { getRuntimeConfig } from "@/lib/config";
+import { useChristmasTheme } from "@/providers/christmas-provider";
 
 const navItems = [
   { label: "Search", href: "/search" },
@@ -116,6 +117,7 @@ function AuthSection() {
 
 export default function Header({ useSocialLogin }: { useSocialLogin?: boolean }) {
   const pathname = usePathname();
+  const { isChristmas, toggleChristmas } = useChristmasTheme();
   const [healthData, setHealthData] = useState<Record<string, string>>({
     api: "ok",
     redis: "ok",
@@ -151,7 +153,19 @@ export default function Header({ useSocialLogin }: { useSocialLogin?: boolean })
 
   return (
     <nav className="app-header d-flex align-items-center px-4 py-3">
-      <span className="navbar-brand">Zimmporter</span>
+      <div className="d-flex align-items-center">
+        <span className="navbar-brand">Zimmporter</span>
+        <button
+          type="button"
+          className="christmas-toggle"
+          onClick={toggleChristmas}
+          aria-label={isChristmas ? "Disable Christmas theme" : "Enable Christmas theme"}
+          aria-pressed={isChristmas}
+          title={isChristmas ? "Disable Christmas theme" : "Enable Christmas theme"}
+        >
+          <span aria-hidden="true">🎄</span>
+        </button>
+      </div>
       <div className="flex-shrink-0 d-flex gap-3 mx-auto">
         {navItems.map((item) => (
           <a

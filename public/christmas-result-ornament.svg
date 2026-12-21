@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="76" viewBox="0 0 64 76">
+  <!-- Hanging string -->
+  <path d="M32 0 C 30 7, 34 13, 32 20" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Cap -->
+  <rect x="25" y="19" width="14" height="7" rx="2.5" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <!-- Bauble -->
+  <circle cx="32" cy="47" r="20" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>
+  <path d="M21 44 C 25 55, 37 58, 45 51" fill="none" stroke="#f87171" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="26" cy="37" r="5" fill="#fca5a5" opacity="0.6"/>
+  <!-- Tiny holly leaves -->
+  <path d="M43 23 C 49 20, 55 22, 58 27 C 52 29, 47 28, 43 23 Z" fill="#15803d"/>
+  <path d="M45 27 C 51 28, 56 32, 57 38 C 51 36, 47 33, 45 27 Z" fill="#166534"/>
+  <circle cx="44" cy="27" r="2.2" fill="#dc2626"/>
+  <circle cx="47" cy="30" r="2.2" fill="#dc2626"/>
+</svg>

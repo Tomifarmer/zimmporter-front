@@ -8,6 +8,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tansta
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "@/lib/api";
+import { seededShuffle } from "@/lib/christmas";
 import type { SearchResponse, SearchResult } from "@/types/api";
 
 const Dropdown = dynamic(
@@ -26,6 +27,8 @@ const SEARCH_TYPE_BADGES: Record<SearchType, { value: string; title: string }> =
 
 const LIMIT_DEFAULT = 10;
 const LIMIT_MAX = 50;
+const CHRISTMAS_DECORATION_COUNT = 7;
+const CHRISTMAS_PLACEMENT_COUNT = 4;
 
 const ALBUM_ID_PATTERN = /^MPREb_[A-Za-z0-9_-]+$/;
 const PLAYLIST_ID_PATTERN = /^(?:VL[A-Za-z0-9_-]{6,}|PL[A-Za-z0-9_-]{6,}|OLAK5uy_[A-Za-z0-9_-]+)$/;
@@ -77,6 +80,23 @@ export default function SearchPage() {
   });
 
   const { results } = searchResult.data || { results: [] };
+
+  const decorationOrder = useMemo(
+    () =>
+      seededShuffle(
+        Array.from({ length: CHRISTMAS_DECORATION_COUNT }, (_, index) => index),
+        `${submittedQuery}|${searchType}`,
+      ),
+    [submittedQuery, searchType],
+  );
+  const placementOrder = useMemo(
+    () =>
+      seededShuffle(
+        Array.from({ length: CHRISTMAS_PLACEMENT_COUNT }, (_, index) => index),
+        `${submittedQuery}|${searchType}|placement`,
+      ),
+    [submittedQuery, searchType],
+  );
 
   const downloadMutation = useMutation({
     mutationFn: async () => {
@@ -220,6 +240,8 @@ export default function SearchPage() {
                   const id = result.browseId || result.videoId;
                   if (id) toggleSelect(id);
                 }}
+                decoration={decorationOrder[i % decorationOrder.length]}
+                placement={placementOrder[i % placementOrder.length]}
               />
             </div>
           ))}
@@ -306,10 +328,14 @@ function ResultCard({
   result,
   checked,
   onChange,
+  decoration,
+  placement,
 }: {
   result: SearchResult;
   checked: boolean;
   onChange: () => void;
+  decoration: number;
+  placement: number;
 }) {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
@@ -336,7 +362,7 @@ function ResultCard({
   };
 
   return (
-    <div>
+    <div data-christmas-decoration={decoration} data-christmas-placement={placement}>
       <Card className={`result-card h-100${checked ? " card-glow" : ""}`}>
         <div className="result-card-img-wrapper">
           {result.available && (

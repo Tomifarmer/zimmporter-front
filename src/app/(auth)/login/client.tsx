@@ -11,7 +11,7 @@ export default function LoginClient({ providers }: { providers: ProviderInfo[] }
   return (
     <div className="d-flex justify-content-center align-items-center" style={{ minHeight: "60vh" }}>
       <div
-        className="text-center p-5 rounded-4"
+        className="login-card text-center p-5 rounded-4"
         style={{ backgroundColor: "#1e293b", minWidth: "360px" }}
       >
         <h1 className="display-4 fw-bold mb-1" style={{ color: "#0097fb" }}>
