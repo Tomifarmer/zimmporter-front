@@ -1,0 +1,176 @@
+/* ── Christmas Theme ───────────────────────────────────────────────── */
+.christmas-theme body {
+  background-color: #061712;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(185, 28, 28, 0.18), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(22, 101, 52, 0.18), transparent 50%);
+  color: #f1f5f9;
+}
+
+.christmas-theme .page-container {
+  background-color: #0a1f1a;
+  border: 1px solid rgba(251, 191, 36, 0.14);
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.35),
+    0 0 28px rgba(185, 28, 28, 0.08);
+}
+
+/* ── Header & Footer ── */
+.christmas-theme .app-header {
+  position: relative;
+  background: linear-gradient(90deg, #5b1111 0%, #0b3b2e 50%, #5b1111 100%);
+  border-bottom: 2px solid #fbbf24;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.christmas-theme .app-header::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #dc2626 0 14px, #f8fafc 14px 28px);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.christmas-theme .navbar-brand {
+  color: #fef3c7;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+}
+
+.christmas-theme .navbar-brand::after {
+  content: " 🎄";
+  font-size: 0.95em;
+}
+
+.christmas-theme .nav-link-item:hover,
+.christmas-theme .nav-link-item--active {
+  border-bottom-color: #fbbf24;
+}
+
+.christmas-theme .app-footer {
+  background: linear-gradient(90deg, #5b1111 0%, #0b3b2e 50%, #5b1111 100%);
+  border-top: 2px solid #fbbf24;
+}
+
+.christmas-theme .app-footer .text-white {
+  color: #fef3c7 !important;
+}
+
+.christmas-theme .avatar-btn:hover {
+  box-shadow: 0 0 5px 1px #fbbf24;
+}
+
+/* ── Cards & Panels ── */
+.christmas-theme .result-card,
+.christmas-theme .job-row-card,
+.christmas-theme .stats-card,
+.christmas-theme .stats-chart-card,
+.christmas-theme .jd-progress-section,
+.christmas-theme .search-settings-panel,
+.christmas-theme .confirm-delete-dialog.p-dialog,
+.christmas-theme .login-card {
+  background-color: #102b24 !important;
+  border-color: rgba(251, 191, 36, 0.2) !important;
+}
+
+.christmas-theme .job-row-card:hover {
+  border-color: #fbbf24;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.22);
+}
+
+.christmas-theme .result-card {
+  border: 1px solid rgba(251, 191, 36, 0.16);
+}
+
+.christmas-theme .stats-card {
+  border-top-color: #fbbf24;
+}
+
+.christmas-theme .result-card-checkbox-custom,
+.christmas-theme .job-row-checkbox-custom {
+  border-color: #dc2626;
+}
+
+.christmas-theme .result-card-checkbox-custom--checked,
+.christmas-theme .job-row-checkbox-custom--checked {
+  background-color: #dc2626;
+}
+
+/* ── Search ── */
+.christmas-theme .search-input-wrapper {
+  border-color: #dc2626;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.18);
+}
+
+.christmas-theme .search-dropdown .p-dropdown-trigger {
+  background-color: #b91c1c !important;
+}
+
+.christmas-theme .p-dropdown-panel {
+  background-color: #12342b !important;
+}
+
+.christmas-theme .p-dropdown-panel .p-dropdown-item.p-highlight {
+  background-color: rgba(251, 191, 36, 0.16) !important;
+  color: #fbbf24 !important;
+}
+
+.christmas-theme .search-type-badge {
+  background-color: #fbbf24;
+  color: #3b0d0d;
+}
+
+.christmas-theme .search-load-more-btn,
+.christmas-theme .search-float-btn,
+.christmas-theme .search-settings-btn {
+  border-color: #dc2626;
+}
+
+.christmas-theme .search-settings-btn {
+  background-color: #102b24;
+}
+
+.christmas-theme .search-settings-value,
+.christmas-theme .jobs-refreshing-indicator,
+.christmas-theme .jd-polling-indicator,
+.christmas-theme .jd-title {
+  color: #fbbf24;
+}
+
+.christmas-theme .search-loading-icon,
+.christmas-theme .jobs-loading-icon,
+.christmas-theme .stats-loading-icon {
+  color: #fbbf24;
+}
+
+.christmas-theme .card-glow {
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
+  animation-name: christmas-glow;
+}
+
+@keyframes christmas-glow {
+  from {
+    box-shadow: 0 0 6px rgba(251, 191, 36, 0.4);
+  }
+  to {
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.8);
+  }
+}
+
+/* ── Login & Not Found ── */
+.christmas-theme .login-card {
+  box-shadow: 0 0 36px rgba(251, 191, 36, 0.14);
+}
+
+.christmas-theme .login-card h1 {
+  color: #fbbf24 !important;
+  text-shadow: 0 0 16px rgba(251, 191, 36, 0.3);
+}
+
+.christmas-theme .not-found-heading {
+  color: #fbbf24;
+  text-shadow: 0 0 16px rgba(251, 191, 36, 0.3);
+}

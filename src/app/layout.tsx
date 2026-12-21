@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import AuthConflictOverlay from "@/components/AuthConflictOverlay";
+import Snowfall from "@/components/Snowfall";
+import { isChristmasSeason } from "@/lib/christmas";
 import Providers from "@/providers/query-provider";
 import "./globals.css";
 
@@ -19,6 +21,7 @@ export default function RootLayout({
   const useSocialLogin = process.env.USE_SOCIAL_LOGIN === "true";
   const useSimpleAuth = process.env.USE_SIMPLE_AUTH === "true";
   const authConflict = useSocialLogin && useSimpleAuth;
+  const christmas = isChristmasSeason();
 
   const rawApiUrl = process.env.API_URL;
   if (rawApiUrl && !/^https?:\/\//.test(rawApiUrl)) {
@@ -34,8 +37,9 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={christmas ? "dark christmas-theme" : "dark"}>
       <body>
+        {christmas && <Snowfall />}
         <Script id="runtime-config" strategy="beforeInteractive">
           {`window.__RUNTIME_CONFIG__ = ${JSON.stringify(runtimeConfig)};`}
         </Script>
