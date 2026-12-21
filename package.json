@@ -15,18 +15,18 @@
   },
   "dependencies": {
     "@mantle-ui/icons": "^7.2.0",
-    "@mantle-ui/react": "^10.15.1",
-    "@tanstack/react-query": "^5.108.7",
+    "@mantle-ui/react": "^10.15.2",
+    "@tanstack/react-query": "^5.108.9",
     "axios": "^1.22.0",
     "bootstrap": "^5.3.9",
-    "lucide-react": "^1.93.0",
+    "lucide-react": "^1.94.0",
     "next-auth": "^5.0.0-beta.32",
     "ogl": "^1.0.11",
     "react": "19.3.1",
     "react-bootstrap": "^2.10.10",
     "react-dom": "19.3.1",
     "recharts": "^3.11.3",
-    "sharp": "^0.35.0"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
@@ -34,20 +34,20 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
-    "@types/node": "^26",
+    "@types/node": "^26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.3.0",
-    "next": "^16.5.2",
+    "next": "^16.5.3",
     "postcss": "^8.5.35",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "overrides": {
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "sharp": "^0.35.0",
+    "sharp": "^0.35.6",
     "postcss": "$postcss",
     "nanoid": "^3.3.17"
   }
