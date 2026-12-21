@@ -41,11 +41,6 @@
   text-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
 }
 
-.christmas-theme .navbar-brand::after {
-  content: " 🎄";
-  font-size: 0.95em;
-}
-
 .christmas-theme .nav-link-item:hover,
 .christmas-theme .nav-link-item--active {
   border-bottom-color: #fbbf24;

@@ -1,9 +1,14 @@
 .snowfall {
+  display: none;
   position: fixed;
   inset: 0;
   z-index: 4;
   overflow: hidden;
   pointer-events: none;
+}
+
+.christmas-theme .snowfall {
+  display: block;
 }
 
 .snowflake {
@@ -39,7 +44,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snowfall {
+  .christmas-theme .snowfall {
     display: none;
   }
 }

@@ -1,3 +1,5 @@
+export const CHRISTMAS_THEME_STORAGE_KEY = "zimmporter:christmas-theme";
+
 /**
  * Return whether the Christmas theme should be active.
  *

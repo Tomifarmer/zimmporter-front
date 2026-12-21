@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import AuthConflictOverlay from "@/components/AuthConflictOverlay";
 import Snowfall from "@/components/Snowfall";
-import { isChristmasSeason } from "@/lib/christmas";
+import { CHRISTMAS_THEME_STORAGE_KEY, isChristmasSeason } from "@/lib/christmas";
+import { ChristmasThemeProvider } from "@/providers/christmas-provider";
 import Providers from "@/providers/query-provider";
 import "./globals.css";
 
@@ -39,12 +40,20 @@ export default function RootLayout({
   return (
     <html lang="en" className={christmas ? "dark christmas-theme" : "dark"}>
       <body>
-        {christmas && <Snowfall />}
-        <Script id="runtime-config" strategy="beforeInteractive">
-          {`window.__RUNTIME_CONFIG__ = ${JSON.stringify(runtimeConfig)};`}
-        </Script>
-        <Providers>{children}</Providers>
-        <AuthConflictOverlay conflict={authConflict} />
+        <ChristmasThemeProvider seasonalDefault={christmas}>
+          <Snowfall />
+          <Script id="runtime-config" strategy="beforeInteractive">
+            {`window.__RUNTIME_CONFIG__ = ${JSON.stringify(runtimeConfig)};
+try {
+  var storedChristmasTheme = localStorage.getItem(${JSON.stringify(CHRISTMAS_THEME_STORAGE_KEY)});
+  if (storedChristmasTheme === "on" || storedChristmasTheme === "off") {
+    document.documentElement.classList.toggle("christmas-theme", storedChristmasTheme === "on");
+  }
+} catch (e) {}`}
+          </Script>
+          <Providers>{children}</Providers>
+          <AuthConflictOverlay conflict={authConflict} />
+        </ChristmasThemeProvider>
       </body>
     </html>
   );

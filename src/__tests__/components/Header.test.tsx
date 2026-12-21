@@ -2,7 +2,9 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SessionProvider } from "next-auth/react";
 import Header from "@/components/Header";
+import { CHRISTMAS_THEME_STORAGE_KEY } from "@/lib/christmas";
 import { getRuntimeConfig } from "@/lib/config";
+import { ChristmasThemeProvider } from "@/providers/christmas-provider";
 
 const mockedUsePathname = vi.fn();
 
@@ -272,6 +274,69 @@ describe("Header auth section", () => {
       const img = document.querySelector("img");
       expect(img).toBeInTheDocument();
       expect(img).toHaveAttribute("alt", "avatar");
+    });
+  });
+});
+
+describe("Header Christmas theme toggle", () => {
+  beforeEach(() => {
+    mockedUsePathname.mockReturnValue("/search");
+    vi.mocked(getRuntimeConfig).mockReturnValue({
+      apiUrl: "http://localhost:8000",
+      apiKey: "",
+      useSocialLogin: false,
+      useSimpleAuth: false,
+    });
+    global.fetch = createFetchMock();
+  });
+
+  afterEach(() => {
+    window.localStorage.clear();
+    document.documentElement.classList.remove("christmas-theme");
+    vi.restoreAllMocks();
+  });
+
+  it("toggles the theme from the tree icon and persists the choice", async () => {
+    const user = userEvent.setup();
+    render(
+      <ChristmasThemeProvider seasonalDefault={false}>
+        <SessionProvider>
+          <Header />
+        </SessionProvider>
+      </ChristmasThemeProvider>,
+    );
+
+    const button = screen.getByRole("button", { name: "Enable Christmas theme" });
+    expect(button).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(button);
+
+    await waitFor(() => {
+      expect(document.documentElement).toHaveClass("christmas-theme");
+    });
+    expect(screen.getByRole("button", { name: "Disable Christmas theme" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(window.localStorage.getItem(CHRISTMAS_THEME_STORAGE_KEY)).toBe("on");
+  });
+
+  it("restores a stored disabled preference outside the default state", async () => {
+    window.localStorage.setItem(CHRISTMAS_THEME_STORAGE_KEY, "off");
+    render(
+      <ChristmasThemeProvider seasonalDefault>
+        <SessionProvider>
+          <Header />
+        </SessionProvider>
+      </ChristmasThemeProvider>,
+    );
+
+    await waitFor(() => {
+      expect(document.documentElement).not.toHaveClass("christmas-theme");
+      expect(screen.getByRole("button", { name: "Enable Christmas theme" })).toHaveAttribute(
+        "aria-pressed",
+        "false",
+      );
     });
   });
 });
