@@ -93,11 +93,37 @@
   z-index: 3;
   width: 2.6rem;
   height: 3.1rem;
-  background: url("/christmas-result-ornament.svg") center / contain no-repeat;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
   transform-origin: top center;
   transition: transform 200ms ease;
   pointer-events: none;
+}
+
+.christmas-theme [data-christmas-decoration="0"] .result-card::before {
+  background-image: url("/christmas-result-ornament.svg");
+}
+
+.christmas-theme [data-christmas-decoration="1"] .result-card::before {
+  background-image: url("/christmas-result-bell.svg");
+}
+
+.christmas-theme [data-christmas-decoration="2"] .result-card::before {
+  background-image: url("/christmas-result-snowflake.svg");
+}
+
+.christmas-theme [data-christmas-decoration="3"] .result-card::before {
+  background-image: url("/christmas-result-candycane.svg");
+}
+
+.christmas-theme [data-christmas-decoration="4"] .result-card::before {
+  background-image: url("/christmas-result-gift.svg");
+}
+
+.christmas-theme [data-christmas-decoration="5"] .result-card::before {
+  background-image: url("/christmas-result-star.svg");
 }
 
 .christmas-theme .result-card:hover {

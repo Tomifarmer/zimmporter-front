@@ -26,6 +26,7 @@ const SEARCH_TYPE_BADGES: Record<SearchType, { value: string; title: string }> =
 
 const LIMIT_DEFAULT = 10;
 const LIMIT_MAX = 50;
+const CHRISTMAS_DECORATION_COUNT = 6;
 
 const ALBUM_ID_PATTERN = /^MPREb_[A-Za-z0-9_-]+$/;
 const PLAYLIST_ID_PATTERN = /^(?:VL[A-Za-z0-9_-]{6,}|PL[A-Za-z0-9_-]{6,}|OLAK5uy_[A-Za-z0-9_-]+)$/;
@@ -220,6 +221,7 @@ export default function SearchPage() {
                   const id = result.browseId || result.videoId;
                   if (id) toggleSelect(id);
                 }}
+                decoration={i % CHRISTMAS_DECORATION_COUNT}
               />
             </div>
           ))}
@@ -306,10 +308,12 @@ function ResultCard({
   result,
   checked,
   onChange,
+  decoration,
 }: {
   result: SearchResult;
   checked: boolean;
   onChange: () => void;
+  decoration: number;
 }) {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
@@ -336,7 +340,7 @@ function ResultCard({
   };
 
   return (
-    <div>
+    <div data-christmas-decoration={decoration}>
       <Card className={`result-card h-100${checked ? " card-glow" : ""}`}>
         <div className="result-card-img-wrapper">
           {result.available && (

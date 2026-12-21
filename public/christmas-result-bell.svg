@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="76" viewBox="0 0 64 76">
+  <path d="M32 0 C 30 7, 34 12, 32 19" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Bow -->
+  <path d="M32 25 C 25 19, 19 22, 20 26 C 21 30, 28 29, 32 26 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+  <path d="M32 25 C 39 19, 45 22, 44 26 C 43 30, 36 29, 32 26 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+  <circle cx="32" cy="25" r="2.3" fill="#b91c1c"/>
+  <!-- Bell -->
+  <circle cx="32" cy="26" r="3.3" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/>
+  <path d="M20 47 C 20 33, 25 27, 32 27 C 39 27, 44 33, 44 47 Z" fill="#fbbf24" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M24 38 C 25 33, 28 30, 31 29" fill="none" stroke="#fef3c7" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+  <rect x="18" y="46" width="28" height="5" rx="2.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.6"/>
+  <circle cx="32" cy="55" r="4.2" fill="#92400e"/>
+  <circle cx="30.8" cy="53.8" r="1.1" fill="#fde68a" opacity="0.8"/>
+</svg>
