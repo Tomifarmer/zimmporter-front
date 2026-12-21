@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <g fill="none" stroke="#f0f9ff" stroke-linecap="round">
+    <!-- Frost fern, top left -->
+    <g opacity="0.55" stroke-width="2">
+      <path d="M0 18 L28 46"/>
+      <path d="M12 28 L6 44 M18 34 L16 52 M24 40 L34 34 M8 22 L26 16"/>
+    </g>
+    <!-- Frost fern, bottom right -->
+    <g opacity="0.55" stroke-width="2">
+      <path d="M180 162 L152 134"/>
+      <path d="M168 152 L174 136 M162 146 L164 128 M156 140 L146 146 M172 158 L154 164"/>
+    </g>
+    <!-- Small crystal -->
+    <g opacity="0.4" stroke-width="1.8">
+      <path d="M90 74 V 102 M77 81 L 103 95 M103 81 L 77 95"/>
+      <path d="M86 78 L 90 82 L 94 78 M86 98 L 90 94 L 94 98" stroke-width="1.4"/>
+    </g>
+  </g>
+  <g fill="#f0f9ff" opacity="0.4">
+    <circle cx="40" cy="110" r="2"/>
+    <circle cx="132" cy="42" r="2.2"/>
+    <circle cx="148" cy="98" r="1.5"/>
+    <circle cx="58" cy="150" r="1.7"/>
+    <circle cx="112" cy="142" r="1.4"/>
+  </g>
+</svg>
