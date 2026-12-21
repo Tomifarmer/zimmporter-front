@@ -27,6 +27,32 @@ const SEARCH_TYPE_BADGES: Record<SearchType, { value: string; title: string }> =
 const LIMIT_DEFAULT = 10;
 const LIMIT_MAX = 50;
 
+const ALBUM_ID_PATTERN = /^MPREb_[A-Za-z0-9_-]+$/;
+const PLAYLIST_ID_PATTERN = /^(?:VL[A-Za-z0-9_-]{6,}|PL[A-Za-z0-9_-]{6,}|OLAK5uy_[A-Za-z0-9_-]+)$/;
+
+function directIdSearchType(value: string, current: SearchType): SearchType | null {
+  const trimmed = value.trim();
+  if (ALBUM_ID_PATTERN.test(trimmed)) return "albums";
+  if (PLAYLIST_ID_PATTERN.test(trimmed)) {
+    return current === "community_playlists" ? "community_playlists" : "featured_playlists";
+  }
+  return null;
+}
+
+function downloadEndpointForResult(
+  result: SearchResult | undefined,
+  fallbackType: SearchType,
+): string {
+  if (result) {
+    if (result.resultType === "album") return "/download/album";
+    if (result.resultType === "song" || result.resultType === "video") return "/download/single";
+    return "/download/playlist";
+  }
+  if (fallbackType === "albums") return "/download/album";
+  if (fallbackType === "songs") return "/download/single";
+  return "/download/playlist";
+}
+
 export default function SearchPage() {
   const [query, setQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
@@ -50,20 +76,20 @@ export default function SearchPage() {
     placeholderData: keepPreviousData,
   });
 
+  const { results } = searchResult.data || { results: [] };
+
   const downloadMutation = useMutation({
     mutationFn: async () => {
       const browseIds = Array.from(selected);
-      const endpoint =
-        searchType === "albums"
-          ? "/download/album"
-          : searchType === "songs"
-            ? "/download/single"
-            : "/download/playlist";
-      const requests = browseIds.map((id) =>
-        api.post<{ job_id: number; status: string }>(endpoint, { id, concurrent }),
+      const resultById = new Map(
+        results.map((result) => [result.browseId || result.videoId || "", result]),
       );
-      const results = await Promise.all(requests);
-      return results.map((r) => r.data.job_id);
+      const requests = browseIds.map((id) => {
+        const endpoint = downloadEndpointForResult(resultById.get(id), searchType);
+        return api.post<{ job_id: number; status: string }>(endpoint, { id, concurrent });
+      });
+      const responses = await Promise.all(requests);
+      return responses.map((r) => r.data.job_id);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["jobs"] });
@@ -123,8 +149,6 @@ export default function SearchPage() {
     return () => document.removeEventListener("keydown", handler);
   }, []);
 
-  const { results } = searchResult.data || { results: [] };
-
   return (
     <div className="space-y-6">
       <div className="search-bar-row">
@@ -143,6 +167,11 @@ export default function SearchPage() {
             onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
               if (e.key === "Enter") {
                 e.preventDefault();
+                const directType = directIdSearchType(query, searchType);
+                if (directType) {
+                  setSearchType(directType);
+                  setSelected(new Set());
+                }
                 setSubmittedQuery(query);
                 setLimit(LIMIT_DEFAULT);
               }
