@@ -225,6 +225,101 @@ describe("SearchPage", () => {
     expect(screen.getAllByTitle("Already in library")).toHaveLength(1);
   });
 
+  it("forces album type and submits an album ID directly", async () => {
+    const user = userEvent.setup();
+    const results = [buildSearchResult({ browseId: "MPREb_pasted123", title: "Pasted Album" })];
+    mockApiGet(buildSearchResponse({ results }));
+
+    const SearchPage = await importSearchPage();
+    render(<SearchPage />, { wrapper: createWrapper() });
+
+    await user.selectOptions(screen.getByTestId("dynamic-component"), "songs");
+    const input = screen.getByPlaceholderText("Search for albums, songs, or playlists...");
+    await user.type(input, "MPREb_pasted123");
+    await user.keyboard("{Enter}");
+
+    await waitFor(() => {
+      expect(screen.getByText("Pasted Album")).toBeInTheDocument();
+    });
+    expect(screen.getByTitle("Album selected")).toBeInTheDocument();
+    expect(mockApi.get).toHaveBeenLastCalledWith("/search", {
+      params: { q: "MPREb_pasted123", type: "albums", limit: 10 },
+    });
+  });
+
+  it("switches to playlists and downloads a pasted playlist ID as a playlist", async () => {
+    const user = userEvent.setup();
+    const results = [
+      buildSearchResult({
+        resultType: "playlist",
+        browseId: "VLPLpasted123",
+        title: "Pasted Playlist",
+        author: "Playlist Author",
+        artist: undefined,
+      }),
+    ];
+    mockApiGet(buildSearchResponse({ results }));
+    mockApiPost({ job_id: 7, status: "pending" });
+
+    const SearchPage = await importSearchPage();
+    render(<SearchPage />, { wrapper: createWrapper() });
+
+    const input = screen.getByPlaceholderText("Search for albums, songs, or playlists...");
+    await user.type(input, "VLPLpasted123");
+    await user.keyboard("{Enter}");
+
+    await waitFor(() => {
+      expect(screen.getByText("Pasted Playlist")).toBeInTheDocument();
+    });
+    expect(screen.getByTitle("Featured Playlists selected")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("checkbox"));
+    await user.click(screen.getByTitle("Start download"));
+
+    await waitFor(() => {
+      expect(mockApi.post).toHaveBeenCalledWith("/download/playlist", {
+        id: "VLPLpasted123",
+        concurrent: 4,
+      });
+    });
+  });
+
+  it("chooses the download endpoint from the result type", async () => {
+    const user = userEvent.setup();
+    const results = [
+      buildSearchResult({
+        resultType: "playlist",
+        browseId: "VLresult123",
+        title: "Typed Playlist",
+        author: "Author",
+        artist: undefined,
+      }),
+    ];
+    mockApiGet(buildSearchResponse({ results }));
+    mockApiPost({ job_id: 8, status: "pending" });
+
+    const SearchPage = await importSearchPage();
+    render(<SearchPage />, { wrapper: createWrapper() });
+
+    const input = screen.getByPlaceholderText("Search for albums, songs, or playlists...");
+    await user.type(input, "some text");
+    await user.keyboard("{Enter}");
+
+    await waitFor(() => {
+      expect(screen.getByText("Typed Playlist")).toBeInTheDocument();
+    });
+
+    await user.click(screen.getByRole("checkbox"));
+    await user.click(screen.getByTitle("Start download"));
+
+    await waitFor(() => {
+      expect(mockApi.post).toHaveBeenCalledWith("/download/playlist", {
+        id: "VLresult123",
+        concurrent: 4,
+      });
+    });
+  });
+
   it("opens and closes settings panel", async () => {
     const user = userEvent.setup();
     const results = [buildSearchResult({ browseId: "set-id", title: "Settings Album" })];
