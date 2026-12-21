@@ -88,18 +88,42 @@
 .christmas-theme .result-card::before {
   content: "";
   position: absolute;
-  top: 0;
-  right: 0.55rem;
+  top: var(--deco-top, 0);
+  right: var(--deco-right, 0.55rem);
+  left: var(--deco-left, auto);
   z-index: 3;
-  width: 2.6rem;
-  height: 3.1rem;
+  width: var(--deco-width, 2.6rem);
+  height: var(--deco-height, 3.1rem);
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+  transform: translateX(var(--deco-shift-x, 0)) rotate(var(--deco-rotate, 0deg));
   transform-origin: top center;
   transition: transform 200ms ease;
   pointer-events: none;
+}
+
+.christmas-theme [data-christmas-placement="1"] .result-card {
+  --deco-right: auto;
+  --deco-left: 50%;
+  --deco-shift-x: -50%;
+  --deco-rotate: -2deg;
+}
+
+.christmas-theme [data-christmas-placement="2"] .result-card {
+  --deco-right: 2.75rem;
+  --deco-width: 2.35rem;
+  --deco-height: 2.8rem;
+  --deco-rotate: 3deg;
+}
+
+.christmas-theme [data-christmas-placement="3"] .result-card {
+  --deco-right: auto;
+  --deco-left: 2.75rem;
+  --deco-width: 2.4rem;
+  --deco-height: 2.85rem;
+  --deco-rotate: -3deg;
 }
 
 .christmas-theme [data-christmas-decoration="0"] .result-card::before {
@@ -134,7 +158,8 @@
 }
 
 .christmas-theme .result-card:hover::before {
-  transform: translateY(-2px) rotate(5deg);
+  transform: translateX(var(--deco-shift-x, 0)) translateY(-2px)
+    rotate(calc(var(--deco-rotate, 0deg) + 5deg));
 }
 
 .christmas-theme .stats-card {
