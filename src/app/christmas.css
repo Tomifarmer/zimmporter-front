@@ -47,12 +47,35 @@
 }
 
 .christmas-theme .app-footer {
-  background: linear-gradient(90deg, #5b1111 0%, #0b3b2e 50%, #5b1111 100%);
-  border-top: 2px solid #fbbf24;
+  position: relative;
+  padding-top: 1.35rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #dce9f5 100%);
+  border-top: none;
+  box-shadow:
+    0 -4px 20px rgba(224, 242, 254, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.christmas-theme .app-footer::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  right: 0;
+  left: 0;
+  height: 32px;
+  background: url("/christmas-snow-pile.svg") repeat-x bottom left / 260px 32px;
+  filter: drop-shadow(0 -2px 3px rgba(15, 23, 42, 0.18));
+  pointer-events: none;
+}
+
+.christmas-theme .app-footer > div {
+  position: relative;
+  z-index: 1;
 }
 
 .christmas-theme .app-footer .text-white {
-  color: #fef3c7 !important;
+  color: #16324a !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .christmas-theme .avatar-btn:hover {
