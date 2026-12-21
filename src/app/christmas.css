@@ -78,7 +78,37 @@
 }
 
 .christmas-theme .result-card {
+  position: relative;
   border: 1px solid rgba(251, 191, 36, 0.16);
+  transition:
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.christmas-theme .result-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0.55rem;
+  z-index: 3;
+  width: 2.6rem;
+  height: 3.1rem;
+  background: url("/christmas-result-ornament.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+  transform-origin: top center;
+  transition: transform 200ms ease;
+  pointer-events: none;
+}
+
+.christmas-theme .result-card:hover {
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.35),
+    0 0 14px rgba(251, 191, 36, 0.18);
+}
+
+.christmas-theme .result-card:hover::before {
+  transform: translateY(-2px) rotate(5deg);
 }
 
 .christmas-theme .stats-card {
